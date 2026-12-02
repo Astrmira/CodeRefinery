@@ -3,7 +3,7 @@ name: refine-structure
 description: Run a deep structural refinement campaign on a repository or module. Maps what already exists, then consolidates duplicated knowledge and reinvented wheels, repairs missing or wrong abstractions, settles who owns each decision and validated fact, and removes superseded paths, with behavior preserved. Use when the user asks for a deliberate structural pass over a codebase or module, such as deduplication, consolidating hand-rolled helpers, fixing abstractions, or an architecture or tech-debt cleanup. Not for routine coding, single bug fixes, or reviewing a small diff.
 license: MIT
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Refine Structure

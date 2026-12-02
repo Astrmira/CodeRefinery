@@ -25,7 +25,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 
 # The skills this repository ships. A missing skill is an error, not a smaller count.
-EXPECTED = ["refine-performance", "refine-structure"]
+EXPECTED = ["refine-performance", "refine-structure", "refine-tests"]
 
 # Agent Skills specification: https://agentskills.io/specification
 ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}

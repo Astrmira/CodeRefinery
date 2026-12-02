@@ -8,7 +8,7 @@
     {
       "name": "coderefinery",
       "source": "./",
-      "description": "Deep refinement campaigns for codebases: structure and performance"
+      "description": "Deep refinement campaigns for codebases: structure, performance, and tests"
     }
   ]
 }

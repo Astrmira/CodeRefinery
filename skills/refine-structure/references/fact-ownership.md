@@ -65,30 +65,30 @@ Deleting is the only move that fails silently: nothing breaks until the unprotec
 
 ## Finding candidates cheaply
 
-Search first, read second. Counting matches per file or module shows where checks are densest, which is a good place to start reading. These patterns are starting points; adapt them to the project's style.
+Search first, read second. Counting matches per file or module shows where checks are densest, which is a good place to start reading. These patterns are starting points; adapt them to the project's style. Always give `rg` a path, as below: without one, when stdin is not a terminal (as in most agent shells), it reads stdin and waits instead of searching files.
 
 ```bash
 # Java / Kotlin
-rg -c -t java -t kotlin 'Objects\.requireNonNull|Preconditions\.check|checkNotNull|requireNotNull' --glob '!**/test/**'
-rg -U -t java -t kotlin 'catch \([^)]*\) \{\s*(return (null|false|Optional\.empty\(\))|log)' --glob '!**/test/**'
+rg -c -t java -t kotlin 'Objects\.requireNonNull|Preconditions\.check|checkNotNull|requireNotNull' --glob '!**/test/**' .
+rg -U -t java -t kotlin 'catch \([^)]*\) \{\s*(return (null|false|Optional\.empty\(\))|log)' --glob '!**/test/**' .
 
 # TypeScript / JavaScript
-rg -c -t ts -t js 'if \(!\w+\) (throw|return)' --glob '!**/*.test.*'
-rg -U -t ts -t js 'catch( \(\w+\))? \{\s*(return|console\.)' --glob '!**/*.test.*'
+rg -c -t ts -t js 'if \(!\w+\) (throw|return)' --glob '!**/*.test.*' .
+rg -U -t ts -t js 'catch( \(\w+\))? \{\s*(return|console\.)' --glob '!**/*.test.*' .
 
 # Python
-rg -c -t py 'if \w+ is None:|isinstance\(' --glob '!**/test*'
-rg -U -t py 'except( [\w.]+)?( as \w+)?:\s*(pass|return None|log)'
+rg -c -t py 'if \w+ is None:|isinstance\(' --glob '!**/test*' .
+rg -U -t py 'except( [\w.]+)?( as \w+)?:\s*(pass|return None|log)' .
 
 # Go
-rg -U -t go 'if err != nil \{\s*return [^\n]*nil\s*\}' --glob '!**/*_test.go'
-rg -t go '_ = \w+[.(]' --glob '!**/*_test.go'
+rg -U -t go 'if err != nil \{\s*return [^\n]*nil\s*\}' --glob '!**/*_test.go' .
+rg -t go '_ = \w+[.(]' --glob '!**/*_test.go' .
 
 # C#
-rg -c -t csharp 'ArgumentNullException\.ThrowIfNull|\?\? throw' --glob '!**/*Tests*/**'
+rg -c -t csharp 'ArgumentNullException\.ThrowIfNull|\?\? throw' --glob '!**/*Tests*/**' .
 
 # Rust
-rg -c -t rust '\.unwrap_or_default\(\)|\.ok\(\);|let _ = ' --glob '!**/tests/**'
+rg -c -t rust '\.unwrap_or_default\(\)|\.ok\(\);|let _ = ' --glob '!**/tests/**' .
 ```
 
 Density alone decides nothing. A parsing module is supposed to be full of checks.

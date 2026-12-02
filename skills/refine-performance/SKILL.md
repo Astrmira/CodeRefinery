@@ -3,7 +3,7 @@ name: refine-performance
 description: Run a measured performance refinement campaign on an application or module. Establishes representative workloads and a baseline, explains where the cost goes with profiles and a per-operation work ledger, then removes redundant work such as repeated validation, defensive copies, representation churn, chatty I/O, and invariant work redone on every call, keeping only changes that measure better without changing behavior. Use when the user asks for a deliberate performance pass over a codebase or feature, such as making it faster or cheaper, or cutting overhead, latency, memory, or query counts. Not for one-off micro-optimizations while coding or a single obvious fix.
 license: MIT
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Refine Performance
